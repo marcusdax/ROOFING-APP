@@ -1,4 +1,4 @@
-// Luminall PropertyInsight - Main JavaScript
+// VIVELLA ATLAS - Main JavaScript
 // Initialize all interactive components and animations
 
 document.addEventListener('DOMContentLoaded', function() {
@@ -412,7 +412,7 @@ function toggleMobileMenu() {
 }
 
 // Export functions for global access
-window.LuminallApp = {
+window.VivellaAtlasApp = {
     showNotification,
     simulateExport,
     simulateMarketing,
