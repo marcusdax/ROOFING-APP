@@ -1,4 +1,4 @@
-# Luminall PropertyInsight - Project Outline
+# VIVELLA ATLAS - Project Outline
 
 ## File Structure
 ```
@@ -14,7 +14,7 @@
 │   ├── project-crew.jpg    # Professional roofing crew image
 │   ├── customer-office.jpg # Professional office environment
 │   ├── analytics-chart.jpg # Data visualization background
-│   └── logo.png           # Luminall PropertyInsight logo
+│   └── logo.png           # VIVELLA ATLAS logo
 ├── interaction.md          # UX design documentation
 ├── design.md              # Visual design system
 └── outline.md             # This project outline
@@ -163,11 +163,11 @@
 - Data visualization and dashboard screenshots
 
 ### Copy Tone
-- Professional and authoritative
-- Data-driven and results-focused
-- Action-oriented with clear value propositions
+- Premium and authoritative
+- Intelligence-driven and insight-focused
+- Decisive with commanding value propositions
 - Industry-specific terminology and context
-- Confidence-inspiring and trustworthy
+- Confidence-inspiring and commanding
 
 ### User Experience Priorities
 1. **Immediate Value:** Show actionable intelligence within seconds of landing
