@@ -434,15 +434,15 @@
                         smooth: true,
                         lineStyle: {
                             width: 3,
-                            color: '#b45309'
+                            color: '#c9a227'
                         },
                         areaStyle: {
                             color: {
                                 type: 'linear',
                                 x: 0, y: 0, x2: 0, y2: 1,
                                 colorStops: [
-                                    { offset: 0, color: 'rgba(180, 83, 9, 0.3)' },
-                                    { offset: 1, color: 'rgba(180, 83, 9, 0.05)' }
+                                    { offset: 0, color: 'rgba(201, 162, 39, 0.3)' },
+                                    { offset: 1, color: 'rgba(201, 162, 39, 0.05)' }
                                 ]
                             }
                         },
@@ -454,7 +454,7 @@
                         smooth: true,
                         lineStyle: {
                             width: 2,
-                            color: '#1e293b',
+                            color: '#0f172a',
                             type: 'dashed'
                         },
                         data: [125, 140, 110, 145, 100, 245, 225, 195, 205, 250, 310, 350]
@@ -513,9 +513,9 @@
                             show: false
                         },
                         data: [
-                            { value: 1200, name: 'Roof Replacement', itemStyle: { color: '#b45309' } },
-                            { value: 450, name: 'Roof Repair', itemStyle: { color: '#1e293b' } },
-                            { value: 280, name: 'Gutter Installation', itemStyle: { color: '#6b7280' } },
+                            { value: 1200, name: 'Roof Replacement', itemStyle: { color: '#c9a227' } },
+                            { value: 450, name: 'Roof Repair', itemStyle: { color: '#0f172a' } },
+                            { value: 280, name: 'Gutter Installation', itemStyle: { color: '#64748b' } },
                             { value: 180, name: 'Inspection Services', itemStyle: { color: '#059669' } },
                             { value: 320, name: 'Emergency Services', itemStyle: { color: '#dc2626' } }
                         ]
@@ -560,7 +560,7 @@
                     text: ['High', 'Low'],
                     calculable: true,
                     inRange: {
-                        color: ['#f0f0f0', '#b45309']
+                        color: ['#f0f0f0', '#c9a227']
                     }
                 },
                 series: [
@@ -602,7 +602,7 @@
                     type: 'bar',
                     itemStyle: {
                         color: function(params) {
-                            const colors = ['#6b7280', '#b45309', '#dc2626'];
+                            const colors = ['#64748b', '#c9a227', '#dc2626'];
                             return colors[Math.floor(params.value / 400)];
                         }
                     }
@@ -650,14 +650,14 @@
                         name: 'Materials',
                         type: 'bar',
                         stack: 'total',
-                        itemStyle: { color: '#6b7280' },
+                        itemStyle: { color: '#64748b' },
                         data: [45, 18, 12, 3, 8]
                     },
                     {
                         name: 'Labor',
                         type: 'bar',
                         stack: 'total',
-                        itemStyle: { color: '#1e293b' },
+                        itemStyle: { color: '#0f172a' },
                         data: [35, 15, 8, 5, 12]
                     },
                     {
