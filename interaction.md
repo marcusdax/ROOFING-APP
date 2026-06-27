@@ -1,4 +1,4 @@
-# Luminall PropertyInsight - Interaction Design
+# VIVELLA ATLAS - Interaction Design
 
 ## Core User Experience Philosophy
 Transform roofing contractors from reactive storm chasers to proactive, data-driven business operators through intelligent automation and seamless workflow integration.

@@ -1,12 +1,12 @@
-# Luminall PropertyInsight - Design Philosophy
+# VIVELLA ATLAS - Design Philosophy
 
 ## Design Philosophy
 
 ### Color Palette
 **Primary Colors:**
-- Deep Slate Blue (#1e293b) - Professional authority and trust
-- Warm Copper (#b45309) - Energy and action, roofing industry connection
-- Soft Sage (#6b7280) - Balance and reliability
+- Deep Midnight Navy (#0f172a) - Professional authority and trust
+- Warm Gold (#c9a227) - Energy and action, roofing industry connection
+- Steel Gray (#64748b) - Balance and reliability
 
 **Accent Colors:**
 - Storm Gray (#374151) - Weather data visualization
@@ -23,10 +23,10 @@
 **Data Font:** JetBrains Mono - Monospace for numerical data and code-like elements
 
 ### Visual Language
-**Professional Authority:** Clean, structured layouts that convey expertise and reliability
-**Data-Driven Precision:** Sharp, clear data visualizations with purposeful color coding
-**Action-Oriented:** Prominent call-to-action elements that drive business decisions
-**Weather-Inspired:** Subtle atmospheric elements that reference storm tracking and meteorology
+**Commanding Authority:** Refined, structured layouts that convey expertise and unwavering confidence
+**Intelligence-Driven Precision:** Sharp, clear data visualizations with purposeful color coding
+**Decisive Action:** Prominent call-to-action elements that drive strategic business decisions
+**Atmospheric Refinement:** Subtle atmospheric elements that reference advanced intelligence and meteorological mastery
 
 ## Visual Effects & Styling
 
@@ -39,19 +39,19 @@
 
 ### Header Effect
 **Atmospheric Background:** Subtle animated gradient using shader-park that mimics weather patterns
-- Soft, flowing gradients in slate blue and sage tones
+- Soft, flowing gradients in midnight navy and steel gray tones
 - Gentle particle effects suggesting data flow and connectivity
 - No overwhelming motion - maintains professional appearance
 
 ### Text Effects
 **Hero Headlines:** Color cycling emphasis on key terms like "AI-Powered" and "Damage Probability"
 **Data Reveals:** Staggered text animation for statistics and metrics
-**Navigation:** Subtle hover effects with copper accent underlines
+**Navigation:** Subtle hover effects with gold accent underlines
 
 ### Interactive Elements
 **Storm Map:** Custom Leaflet implementation with color-coded probability zones
 **Data Cards:** Hover effects with gentle lift and shadow expansion
-**Buttons:** Copper accent fills with smooth transitions
+**Buttons:** Gold accent fills with smooth transitions
 **Charts:** Interactive tooltips with weather-inspired styling
 
 ### Scroll Motion
@@ -61,7 +61,7 @@
 **Easing:** Professional cubic-bezier curves, no bouncy effects
 
 ### Hover Effects
-**Cards:** 3D tilt with depth shadow and copper accent reveal
+**Cards:** 3D tilt with depth shadow and gold accent reveal
 **Images:** Subtle zoom (1.05x) with overlay text appearance
 **Buttons:** Background color morphing with icon animation
 **Data Points:** Highlight with connecting lines to related information
@@ -70,7 +70,7 @@
 
 ### Dashboard Cards
 - Clean white backgrounds with subtle shadows
-- Copper accent borders for high-priority items
+- Gold accent borders for high-priority items
 - Consistent padding and typography hierarchy
 - Interactive states with smooth transitions
 
@@ -83,12 +83,12 @@
 ### Navigation Elements
 - Fixed top navigation with atmospheric background
 - Breadcrumb navigation for complex workflows
-- Tab systems with copper active states
+- Tab systems with gold active states
 - Mobile-responsive hamburger menu
 
 ### Forms and Inputs
 - Clean, minimal styling with clear labels
-- Copper accent focus states
+- Gold accent focus states
 - Validation feedback with appropriate colors
 - Consistent spacing and alignment
 
@@ -110,4 +110,4 @@
 **Voice & Tone:** Professional, confident, data-driven messaging
 **Imagery Style:** High-quality, authentic roofing industry photography
 
-This design system creates a sophisticated, trustworthy interface that positions Luminall PropertyInsight as the premium solution for professional roofing contractors who demand both power and elegance in their business tools.
+This design system creates a refined, commanding interface that positions VIVELLA ATLAS as the definitive property intelligence platform for discerning professionals who demand precision, authority, and uncompromising elegance in their strategic tools.
