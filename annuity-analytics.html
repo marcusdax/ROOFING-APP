@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luminall PropertyInsight - Annuity Analytics</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #1e293b 0%, #374151 50%, #6b7280 100%); }
+        .copper-accent { color: #b45309; }
+        .copper-bg { background-color: #b45309; }
+        .slate-blue { color: #1e293b; }
+        .sage-green { color: #6b7280; }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); }
+        .animate-fade-in { opacity: 0; transform: translateY(20px); }
+        .metric-card { background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%); }
+        .chart-container { height: 400px; }
+        .search-highlight { background-color: #fef3c7; }
+        .funnel-stage { border-left: 4px solid #3b82f6; }
+        .funnel-stage.success { border-left-color: #10b981; }
+        .funnel-stage.warning { border-left-color: #f59e0b; }
+        .funnel-stage.error { border-left-color: #ef4444; }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <img src="resources/logo.png" alt="Luminall PropertyInsight" class="h-10 w-auto">
+                    <span class="ml-3 text-xl font-bold slate-blue">Luminall PropertyInsight</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="index.html" class="text-gray-600 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium transition-colors">Dashboard</a>
+                        <a href="projects.html" class="text-gray-600 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium transition-colors">Projects</a>
+                        <a href="customers.html" class="text-gray-600 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium transition-colors">Customers</a>
+                        <a href="analytics.html" class="text-gray-600 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium transition-colors">Analytics</a>
+                        <a href="annuity-analytics.html" class="copper-bg text-white px-3 py-2 rounded-md text-sm font-medium">Annuity Analytics</a>
+                    </div>
+                </div>
+                <div class="flex items-center">
+                    <div class="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
+                        <span class="text-sm font-medium text-gray-700">JD</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="pt-16 relative overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="resources/analytics-chart.jpg" alt="Analytics Dashboard" class="w-full h-48 object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-slate-900/80 to-slate-900/60"></div>
+        </div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="text-left">
+                <h1 class="text-3xl md:text-4xl font-bold text-white mb-2 animate-fade-in">Annuity Analytics Dashboard</h1>
+                <p class="text-lg text-gray-200 max-w-2xl animate-fade-in" style="animation-delay: 0.2s;">
+                    Behavioral tracking and outcome analysis for insurance annuity campaigns with AI-powered insights
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- System Health Status -->
+        <div class="bg-white rounded-lg shadow-lg p-6 mb-8 card-hover">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <div class="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+                    <div>
+                        <h3 class="text-lg font-semibold slate-blue">System Health</h3>
+                        <p class="text-sm text-gray-600">All systems operational - Real-time data streaming</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="text-right">
+                        <div class="text-2xl font-bold text-green-600">99.2%</div>
+                        <div class="text-xs text-gray-500">Data Accuracy</div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-2xl font-bold copper-accent">2.3s</div>
+                        <div class="text-xs text-gray-500">Avg Response</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="bg-white rounded-lg shadow-lg p-6 mb-8 card-hover">
+            <div class="flex flex-wrap items-center gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Campaign Filter</label>
+                    <select id="campaignFilter" class="border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        <option value="all">All Campaigns</option>
+                        <option value="seminar-dal">Seminar-DAL</option>
+                        <option value="google-ads">Google-Ads</option>
+                        <option value="partner-referral">Partner-Referral</option>
+                        <option value="email-campaign">Email-Campaign</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Age Band</label>
+                    <select id="ageFilter" class="border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        <option value="all">All Ages</option>
+                        <option value="45-54">45-54</option>
+                        <option value="55-64">55-64</option>
+                        <option value="65-74">65-74</option>
+                        <option value="75+">75+</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Date Range</label>
+                    <select id="dateFilter" class="border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        <option value="7">Last 7 Days</option>
+                        <option value="30">Last 30 Days</option>
+                        <option value="90">Last 90 Days</option>
+                        <option value="365">Last Year</option>
+                    </select>
+                </div>
+                <div class="ml-auto">
+                    <button class="px-6 py-2 copper-bg text-white rounded-lg hover:bg-yellow-700 transition-colors">
+                        Export Report
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Key Performance Indicators -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6 mb-8">
+            <div class="metric-card rounded-lg shadow-lg p-6 card-hover border-l-4 border-blue-500">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-gray-600">Warm Leads</p>
+                        <p class="text-2xl font-bold slate-blue" id="totalLeads">1,247</p>
+                        <p class="text-sm text-green-600">+12% from last week</p>
+                    </div>
+                    <div class="p-3 bg-blue-100 rounded-full">
+                        <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="metric-card rounded-lg shadow-lg p-6 card-hover border-l-4 border-green-500">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-gray-600">Contacted</p>
+                        <p class="text-2xl font-bold slate-blue" id="contactedLeads">1,089</p>
+                        <p class="text-sm text-green-600">87.3% contact rate</p>
+                    </div>
+                    <div class="p-3 bg-green-100 rounded-full">
+                        <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="metric-card rounded-lg shadow-lg p-6 card-hover border-l-4 border-purple-500">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-gray-600">ANS Runs</p>
+                        <p class="text-2xl font-bold slate-blue" id="ansRuns">756</p>
+                        <p class="text-sm text-gray-600">69.4% conversion</p>
+                    </div>
+                    <div class="p-3 bg-purple-100 rounded-full">
+                        <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="metric-card rounded-lg shadow-lg p-6 card-hover border-l-4 border-yellow-500">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-gray-600">Appointments</p>
+                        <p class="text-2xl font-bold slate-blue" id="appointments">523</p>
+                        <p class="text-sm text-green-600">69.2% conversion</p>
+                    </div>
+                    <div class="p-3 bg-yellow-100 rounded-full">
+                        <svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="metric-card rounded-lg shadow-lg p-6 card-hover border-l-4 border-indigo-500">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-gray-600">Applications</p>
+                        <p class="text-2xl font-bold slate-blue" id="applications">378</p>
+                        <p class="text-sm text-green-600">72.3% conversion</p>
+                    </div>
+                    <div class="p-3 bg-indigo-100 rounded-full">
+                        <svg class="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="metric-card rounded-lg shadow-lg p-6 card-hover border-l-4 border-green-600">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-gray-600">Policies Issued</p>
+                        <p class="text-2xl font-bold slate-blue" id="policies">257</p>
+                        <p class="text-sm text-green-600">68.0% conversion</p>
+                    </div>
+                    <div class="p-3 bg-green-100 rounded-full">
+                        <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Analytics Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+            <!-- Conversion Funnel -->
+            <div class="lg:col-span-2 bg-white rounded-lg shadow-lg p-6 card-hover">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-xl font-semibold slate-blue">Conversion Funnel Analysis</h2>
+                    <div class="flex space-x-2">
+                        <button class="px-3 py-1 text-xs bg-gray-200 rounded-full hover:bg-gray-300 transition-colors">7D</button>
+                        <button class="px-3 py-1 text-xs bg-gray-200 rounded-full hover:bg-gray-300 transition-colors">30D</button>
+                        <button class="px-3 py-1 text-xs copper-bg text-white rounded-full">90D</button>
+                    </div>
+                </div>
+                <div id="funnelChart" class="chart-container"></div>
+            </div>
+
+            <!-- Campaign Performance -->
+            <div class="bg-white rounded-lg shadow-lg p-6 card-hover">
+                <h2 class="text-xl font-semibold slate-blue mb-6">Campaign ROI</h2>
+                <div id="campaignChart" style="height: 300px;"></div>
+                <div class="mt-4 space-y-3">
+                    <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                        <div>
+                            <div class="font-medium text-sm">Seminar-DAL</div>
+                            <div class="text-xs text-gray-600">High-intent leads</div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-lg font-bold text-green-600">3.4x</div>
+                            <div class="text-xs text-gray-600">ROI</div>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                        <div>
+                            <div class="font-medium text-sm">Partner-Referral</div>
+                            <div class="text-xs text-gray-600">Trusted sources</div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-lg font-bold text-green-600">4.1x</div>
+                            <div class="text-xs text-gray-600">ROI</div>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                        <div>
+                            <div class="font-medium text-sm">Google-Ads</div>
+                            <div class="text-xs text-gray-600">Broad reach</div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-lg font-bold text-yellow-600">1.6x</div>
+                            <div class="text-xs text-gray-600">ROI</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Time Series and Cohort Analysis -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+            <!-- Activity Trends -->
+            <div class="bg-white rounded-lg shadow-lg p-6 card-hover">
+                <h2 class="text-xl font-semibold slate-blue mb-6">7-Day Activity Trends</h2>
+                <div id="activityChart" class="chart-container"></div>
+            </div>
+
+            <!-- Age Band Performance -->
+            <div class="bg-white rounded-lg shadow-lg p-6 card-hover">
+                <h2 class="text-xl font-semibold slate-blue mb-6">Performance by Age Band</h2>
+                <div id="ageChart" style="height: 300px;"></div>
+                <div class="mt-4 grid grid-cols-2 gap-4">
+                    <div class="text-center p-3 bg-blue-50 rounded-lg">
+                        <div class="text-2xl font-bold text-blue-600">65-74</div>
+                        <div class="text-sm text-gray-600">Best Converting</div>
+                    </div>
+                    <div class="text-center p-3 bg-green-50 rounded-lg">
+                        <div class="text-2xl font-bold text-green-600">75+</div>
+                        <div class="text-sm text-gray-600">Highest Premium</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detailed Analytics Tables -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+            <!-- Funnel Stage Details -->
+            <div class="bg-white rounded-lg shadow-lg p-6 card-hover">
+                <h2 class="text-xl font-semibold slate-blue mb-6">Funnel Stage Performance</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="border-b">
+                                <th class="text-left py-3 px-4 font-semibold">Stage</th>
+                                <th class="text-right py-3 px-4 font-semibold">Count</th>
+                                <th class="text-right py-3 px-4 font-semibold">Rate</th>
+                                <th class="text-right py-3 px-4 font-semibold">Drop-off</th>
+                            </tr>
+                        </thead>
+                        <tbody id="funnelTable">
+                            <tr class="border-b hover:bg-gray-50 funnel-stage">
+                                <td class="py-3 px-4 font-medium">Contacted</td>
+                                <td class="py-3 px-4 text-right">1,089</td>
+                                <td class="py-3 px-4 text-right"><span class="px-2 py-1 rounded text-sm bg-green-100 text-green-800">87.3%</span></td>
+                                <td class="py-3 px-4 text-right text-gray-600">158</td>
+                            </tr>
+                            <tr class="border-b hover:bg-gray-50 funnel-stage">
+                                <td class="py-3 px-4 font-medium">ANS Run</td>
+                                <td class="py-3 px-4 text-right">756</td>
+                                <td class="py-3 px-4 text-right"><span class="px-2 py-1 rounded text-sm bg-blue-100 text-blue-800">69.4%</span></td>
+                                <td class="py-3 px-4 text-right text-gray-600">333</td>
+                            </tr>
+                            <tr class="border-b hover:bg-gray-50 funnel-stage">
+                                <td class="py-3 px-4 font-medium">Appointment Booked</td>
+                                <td class="py-3 px-4 text-right">523</td>
+                                <td class="py-3 px-4 text-right"><span class="px-2 py-1 rounded text-sm bg-yellow-100 text-yellow-800">69.2%</span></td>
+                                <td class="py-3 px-4 text-right text-gray-600">233</td>
+                            </tr>
+                            <tr class="border-b hover:bg-gray-50 funnel-stage">
+                                <td class="py-3 px-4 font-medium">Application Submitted</td>
+                                <td class="py-3 px-4 text-right">378</td>
+                                <td class="py-3 px-4 text-right"><span class="px-2 py-1 rounded text-sm bg-purple-100 text-purple-800">72.3%</span></td>
+                                <td class="py-3 px-4 text-right text-gray-600">145</td>
+                            </tr>
+                            <tr class="border-b hover:bg-gray-50 funnel-stage success">
+                                <td class="py-3 px-4 font-medium">Policy Issued</td>
+                                <td class="py-3 px-4 text-right">257</td>
+                                <td class="py-3 px-4 text-right"><span class="px-2 py-1 rounded text-sm bg-green-100 text-green-800">68.0%</span></td>
+                                <td class="py-3 px-4 text-right text-gray-600">121</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Real-time Event Stream -->
+            <div class="bg-white rounded-lg shadow-lg p-6 card-hover">
+                <h2 class="text-xl font-semibold slate-blue mb-6">Live Event Stream</h2>
+                <div class="space-y-2 max-h-96 overflow-y-auto" id="eventStream">
+                    <!-- Events will be populated by JavaScript -->
+                </div>
+                <div class="mt-4 text-center">
+                    <button class="text-sm copper-accent hover:underline">View All Events →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Revenue and Premium Analysis -->
+        <div class="bg-white rounded-lg shadow-lg p-6 card-hover mb-8">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-xl font-semibold slate-blue">Revenue & Premium Analysis</h2>
+                <div class="flex space-x-2">
+                    <button class="px-4 py-2 bg-gray-200 rounded-lg hover:bg-gray-300 transition-colors text-sm">Premium Trends</button>
+                    <button class="px-4 py-2 copper-bg text-white rounded-lg hover:bg-yellow-700 transition-colors text-sm">Commission Analysis</button>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+                <div class="text-center p-4 bg-gradient-to-br from-green-50 to-green-100 rounded-lg">
+                    <div class="text-3xl font-bold text-green-600">$24.7M</div>
+                    <div class="text-sm text-gray-600">Total Premium Generated</div>
+                    <div class="text-xs text-green-600 mt-1">+22% vs last period</div>
+                </div>
+                <div class="text-center p-4 bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg">
+                    <div class="text-3xl font-bold text-blue-600">$96.1k</div>
+                    <div class="text-sm text-gray-600">Average Policy Premium</div>
+                    <div class="text-xs text-blue-600 mt-1">+8% vs last period</div>
+                </div>
+                <div class="text-center p-4 bg-gradient-to-br from-purple-50 to-purple-100 rounded-lg">
+                    <div class="text-3xl font-bold text-purple-600">$1.68M</div>
+                    <div class="text-sm text-gray-600">Commission (90-day)</div>
+                    <div class="text-xs text-purple-600 mt-1">6.8% commission rate</div>
+                </div>
+                <div class="text-center p-4 bg-gradient-to-br from-yellow-50 to-yellow-100 rounded-lg">
+                    <div class="text-3xl font-bold text-yellow-600">$6.5k</div>
+                    <div class="text-sm text-gray-600">LTV90 per Lead</div>
+                    <div class="text-xs text-yellow-600 mt-1">Lifetime value</div>
+                </div>
+            </div>
+            <div id="revenueChart" class="chart-container"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <p class="text-sm">&copy; 2024 Luminall PropertyInsight. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="annuity-analytics.js"></script>
+</body>
+</html>
