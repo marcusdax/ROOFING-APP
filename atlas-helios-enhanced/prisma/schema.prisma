@@ -1,0 +1,283 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  admin
+  office
+  estimator
+  crew
+  customer
+}
+
+enum LeadStatus {
+  new
+  qualified
+  proposal
+  won
+  lost
+}
+
+enum EstimateStatus {
+  draft
+  sent
+  approved
+  declined
+}
+
+enum JobStatus {
+  pending
+  scheduled
+  in_progress
+  completed
+  cancelled
+}
+
+enum InvoiceStatus {
+  draft
+  sent
+  paid
+  overdue
+  cancelled
+}
+
+enum MaterialOrderStatus {
+  pending
+  ordered
+  delivered
+  cancelled
+}
+
+enum PaymentMethod {
+  cash
+  check
+  card
+  transfer
+  other
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String
+  password  String
+  role      UserRole
+  phone     String?
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  crewAssignments JobCrewAssignment[]
+  timeEntries     TimeEntry[]
+  appointments    Appointment[]
+  customer        Customer?
+}
+
+model Customer {
+  id        String   @id @default(cuid())
+  name      String
+  email     String?  @unique
+  phone     String?
+  address   String?
+  city      String?
+  state     String?
+  zip       String?
+  notes     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  userId String? @unique
+  user   User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  leads    Lead[]
+  estimates Estimate[]
+  jobs     Job[]
+  invoices Invoice[]
+}
+
+model Lead {
+  id            String     @id @default(cuid())
+  source        String?
+  status        LeadStatus @default(new)
+  estimatedValue Decimal?  @db.Decimal(10, 2)
+  notes         String?
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  customerId String?
+  customer   Customer? @relation(fields: [customerId], references: [id], onDelete: SetNull)
+}
+
+model Estimate {
+  id          String         @id @default(cuid())
+  title       String
+  description String?
+  status      EstimateStatus @default(draft)
+  totalAmount Decimal        @default(0) @db.Decimal(10, 2)
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  customerId String
+  customer   Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+
+  lineItems EstimateLineItem[]
+  jobs      Job[]
+}
+
+model EstimateLineItem {
+  id        String  @id @default(cuid())
+  description String
+  quantity  Int     @default(1)
+  unitPrice Decimal @db.Decimal(10, 2)
+  total     Decimal @db.Decimal(10, 2)
+
+  estimateId String
+  estimate   Estimate @relation(fields: [estimateId], references: [id], onDelete: Cascade)
+}
+
+model Job {
+  id              String    @id @default(cuid())
+  title           String
+  status          JobStatus @default(pending)
+  address         String?
+  scheduledStart  DateTime?
+  scheduledEnd    DateTime?
+  notes           String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  customerId String
+  customer   Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+
+  estimateId String?
+  estimate   Estimate? @relation(fields: [estimateId], references: [id], onDelete: SetNull)
+
+  crewAssignments JobCrewAssignment[]
+  appointments    Appointment[]
+  timeEntries     TimeEntry[]
+  invoices        Invoice[]
+  photos          Photo[]
+  documents       Document[]
+}
+
+model JobCrewAssignment {
+  id String @id @default(cuid())
+
+  jobId String
+  job   Job    @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  assignedAt DateTime @default(now())
+
+  @@unique([jobId, userId])
+}
+
+model Appointment {
+  id          String    @id @default(cuid())
+  title       String
+  start       DateTime
+  end         DateTime
+  description String?
+  createdAt   DateTime  @default(now())
+
+  jobId String?
+  job   Job?    @relation(fields: [jobId], references: [id], onDelete: SetNull)
+
+  userId String?
+  user   User?  @relation(fields: [userId], references: [id], onDelete: SetNull)
+}
+
+model TimeEntry {
+  id        String    @id @default(cuid())
+  clockIn   DateTime
+  clockOut  DateTime?
+  notes     String?
+  createdAt DateTime  @default(now())
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  jobId String?
+  job   Job?    @relation(fields: [jobId], references: [id], onDelete: SetNull)
+}
+
+model Invoice {
+  id        String        @id @default(cuid())
+  amount    Decimal       @db.Decimal(10, 2)
+  status    InvoiceStatus @default(draft)
+  dueDate   DateTime?
+  paidAt    DateTime?
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  customerId String
+  customer   Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+
+  jobId String?
+  job   Job?    @relation(fields: [jobId], references: [id], onDelete: SetNull)
+
+  payments Payment[]
+}
+
+model Payment {
+  id        String        @id @default(cuid())
+  amount    Decimal       @db.Decimal(10, 2)
+  method    PaymentMethod @default(other)
+  createdAt DateTime      @default(now())
+
+  invoiceId String
+  invoice   Invoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+}
+
+model MaterialOrder {
+  id          String              @id @default(cuid())
+  supplier    String
+  status      MaterialOrderStatus @default(pending)
+  total       Decimal             @default(0) @db.Decimal(10, 2)
+  orderedAt   DateTime?
+  deliveredAt DateTime?
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+
+  lineItems MaterialOrderLineItem[]
+}
+
+model MaterialOrderLineItem {
+  id           String  @id @default(cuid())
+  materialName String
+  quantity     Int     @default(1)
+  unitCost     Decimal @db.Decimal(10, 2)
+  total        Decimal @db.Decimal(10, 2)
+
+  orderId String
+  order   MaterialOrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
+}
+
+model Photo {
+  id          String   @id @default(cuid())
+  url         String
+  caption     String?
+  uploadedAt  DateTime @default(now())
+
+  jobId String
+  job   Job    @relation(fields: [jobId], references: [id], onDelete: Cascade)
+}
+
+model Document {
+  id         String   @id @default(cuid())
+  name       String
+  url        String
+  entityType String   // estimate, job, invoice
+  entityId   String
+  uploadedAt DateTime @default(now())
+
+  jobId String?
+  job   Job?    @relation(fields: [jobId], references: [id], onDelete: SetNull)
+}

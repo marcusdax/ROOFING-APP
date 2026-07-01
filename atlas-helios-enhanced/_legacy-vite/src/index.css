@@ -1,0 +1,177 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #05070d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    radial-gradient(circle at 18% 8%, rgba(67, 217, 255, 0.16), transparent 27rem),
+    radial-gradient(circle at 86% 16%, rgba(255, 107, 203, 0.12), transparent 24rem),
+    linear-gradient(135deg, #05070d 0%, #08111d 48%, #05070d 100%);
+}
+
+button,
+a {
+  cursor: pointer;
+}
+
+button {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(67, 217, 255, 0.26);
+  color: #f8fdff;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #07111f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(67, 217, 255, 0.28);
+  border: 2px solid #07111f;
+  border-radius: 999px;
+}
+
+.atlas-grid {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.55;
+  background-image:
+    linear-gradient(rgba(67, 217, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(67, 217, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px, 64px 64px, 16px 16px, 16px 16px;
+  mask-image: linear-gradient(to bottom, black 0%, black 70%, transparent 100%);
+}
+
+.atlas-panel {
+  position: relative;
+  border: 1px solid rgba(141, 233, 255, 0.14);
+  border-radius: 8px;
+  background:
+    linear-gradient(135deg, rgba(9, 22, 38, 0.88), rgba(7, 13, 24, 0.76)),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent);
+  box-shadow:
+    0 18px 70px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(18px);
+}
+
+.atlas-panel::before,
+.atlas-panel::after {
+  content: "";
+  position: absolute;
+  height: 14px;
+  width: 14px;
+  border-color: rgba(67, 217, 255, 0.54);
+  pointer-events: none;
+}
+
+.atlas-panel::before {
+  left: -1px;
+  top: -1px;
+  border-left: 1px solid;
+  border-top: 1px solid;
+}
+
+.atlas-panel::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1px solid;
+  border-right: 1px solid;
+}
+
+.brand-mark {
+  display: grid;
+  height: 42px;
+  width: 42px;
+  place-items: center;
+  border: 1px solid rgba(67, 217, 255, 0.42);
+  border-radius: 8px;
+  background:
+    linear-gradient(135deg, rgba(67, 217, 255, 0.18), rgba(125, 223, 100, 0.12)),
+    #07111f;
+  color: #e8fbff;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  box-shadow: 0 0 28px rgba(67, 217, 255, 0.18);
+}
+
+.blueprint-stage {
+  position: relative;
+  min-height: 520px;
+  overflow: hidden;
+  background:
+    linear-gradient(120deg, rgba(67, 217, 255, 0.09), transparent 28%),
+    radial-gradient(circle at 50% 30%, rgba(67, 217, 255, 0.12), transparent 26rem),
+    #06101d;
+}
+
+.blueprint-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(141, 233, 255, 0.13) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(141, 233, 255, 0.13) 1px, transparent 1px);
+  background-size: 34px 34px;
+  opacity: 0.45;
+}
+
+.house-wrap {
+  position: absolute;
+  inset: 68px 18px 28px;
+  filter: drop-shadow(0 0 24px rgba(67, 217, 255, 0.25));
+}
+
+.scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 2;
+  height: 100px;
+  background: linear-gradient(to bottom, transparent, rgba(67, 217, 255, 0.12), transparent);
+  animation: scan 4.8s linear infinite;
+}
+
+@keyframes scan {
+  from {
+    transform: translateY(-120px);
+  }
+  to {
+    transform: translateY(580px);
+  }
+}
+
+@media (max-width: 1024px) {
+  .blueprint-stage {
+    min-height: 430px;
+  }
+}

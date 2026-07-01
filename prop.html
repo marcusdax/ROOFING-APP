@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>PropertyInsight AI — Full Console</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/react@18.2.0/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18.2.0/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.23.10/babel.min.js"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet"/>
+
+<style>
+/* ——— YOUR ENTIRE CSS BLOCK (unchanged) ——— */
+* { box-sizing: border-box; }
+:root {
+  --bg-body: #eef1f7;
+  --bg-card: #ffffff;
+  --bg-input: #f6f8fc;
+  --bg-msg-area: #f4f6fb;
+  --border-card: #e4e8f0;
+  --border-input: #dde3ee;
+  --text-primary: #161b2e;
+  --text-secondary: #475069;
+  --text-muted: #9aa3b8;
+  --shadow-card: 0 1px 2px rgba(20,28,60,.04), 0 4px 18px rgba(20,28,60,.05);
+  --shadow-lift: 0 6px 28px rgba(40,52,120,.16);
+  --sidebar-bg: #ffffff;
+  --sidebar-border: #e4e8f0;
+  --nav-hover-bg: #f4f6fb;
+  --accent: #4338ca;
+  --accent-2: #6366f1;
+  --accent-light: #eef0ff;
+  --accent-border: #c8cdfb;
+  --value: #16a34a;
+  --value-bg: #f0fdf4;
+  --value-border: #9fe7b6;
+  --blueprint-line: rgba(67,56,202,.045);
+  --blueprint: linear-gradient(var(--blueprint-line) 1px, transparent 1px) 0 0/24px 24px,
+               linear-gradient(90deg, var(--blueprint-line) 1px, transparent 1px) 0 0/24px 24px;
+  --display: 'Space Grotesk', -apple-system, sans-serif;
+  --body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+/* DARK MODE */
+html.dark {
+  --bg-body: #0a0f1f;
+  --bg-card: #141a2c;
+  --bg-input: #1a2236;
+  --bg-msg-area: #0c1222;
+  --border-card: #26304a;
+  --border-input: #2a3450;
+  --text-primary: #eef2fb;
+  --text-secondary: #b6c0d8;
+  --text-muted: #6b7691;
+  --shadow-card: 0 1px 2px rgba(0,0,0,.3), 0 6px 22px rgba(0,0,0,.28);
+  --shadow-lift: 0 8px 30px rgba(0,0,0,.5);
+  --sidebar-bg: #111728;
+  --sidebar-border: #26304a;
+  --nav-hover-bg: #1a2236;
+  --accent: #8b93ff;
+  --accent-2: #a5b0ff;
+  --accent-light: #1c2444;
+  --accent-border: #3a4480;
+  --value: #34d399;
+  --value-bg: #0d2a1c;
+  --value-border: #1f6b46;
+  --blueprint-line: rgba(139,147,255,.07);
+}
+html.dark body { background: var(--bg-body); }
+html.dark .card { background: var(--bg-card); border-color: var(--border-card); box-shadow: var(--shadow-card); }
+html.dark .inp { background: var(--bg-input); border-color: var(--border-input); color: var(--text-primary); }
+html.dark .inp::placeholder { color: #5d688a; }
+html.dark select.inp option { background: var(--bg-card); color: var(--text-primary); }
+html.dark input:focus, html.dark textarea:focus, html.dark select:focus {
+  box-shadow: 0 0 0 3px rgba(139,147,255,.22) !important;
+}
+
+body {
+  margin: 0;
+  font-family: var(--body);
+  background: var(--bg-body);
+  color: var(--text-primary);
+  transition: background .3s, color .3s;
+  -webkit-font-smoothing: antialiased;
+}
+
+.canvas {
+  background: var(--blueprint), var(--bg-msg-area);
+}
+
+.hide-scroll::-webkit-scrollbar { display: none; }
+.hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes bounce { 0%,80%,100% { transform: scale(.55); opacity: .35; } 40% { transform: scale(1); opacity: 1; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes toastIn { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes toastOut { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(40px); } }
+
+.afu { animation: fadeUp .25s ease-out both; }
+.dot { animation: bounce 1.4s infinite ease-in-out both; }
+.spin { animation: spin .75s linear infinite; }
+
+.grad {
+  background: linear-gradient(120deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none !important;
+  border-color: var(--accent-2) !important;
+  box-shadow: 0 0 0 3px rgba(99,102,241,.15) !important;
+}
+
+.inp {
+  width: 100%;
+  padding: .6rem .9rem;
+  font-size: .875rem;
+  border: 1.5px solid var(--border-input);
+  border-radius: .7rem;
+  background: var(--bg-input);
+  color: var(--text-primary);
+  transition: background .25s, border-color .2s, color .25s, box-shadow .2s;
+}
+.inp::placeholder { color: var(--text-muted); }
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 1.1rem;
+  padding: 1.25rem;
+  box-shadow: var(--shadow-card);
+  transition: background .3s, border-color .3s, box-shadow .25s, transform .25s;
+}
+.card.hoverable:hover { box-shadow: var(--shadow-lift); transform: translateY(-2px); }
+
+.btn-primary {
+  position: relative; overflow: hidden;
+  transition: transform .15s ease, box-shadow .2s ease, filter .2s ease;
+}
+.btn-primary:not(:disabled):hover { transform: translateY(-1px); filter: saturate(1.08) brightness(1.04); }
+.btn-primary:not(:disabled):active { transform: translateY(0); }
+
+.toast-container {
+  position: fixed; top: 16px; right: 16px; z-index: 99999;
+  display: flex; flex-direction: column; gap: 8px; pointer-events: none;
+}
+.toast { pointer-events: auto; animation: toastIn .3s ease-out; max-width: 380px; }
+.toast.removing { animation: toastOut .25s ease-in forwards; }
+
+.md-p { margin: 0 0 .55rem; color: var(--text-secondary); line-height: 1.65; }
+.md-h2 { font-family: var(--display); font-size: 1.02rem; font-weight: 700; color: var(--accent); margin: 1.05rem 0 .4rem; }
+.md-h3 { font-family: var(--display); font-size: .9rem; font-weight: 600; color: var(--text-primary); margin: .85rem 0 .3rem; }
+.md-ul { margin: .3rem 0 .6rem; padding-left: 1.3rem; list-style: none; }
+.md-li { margin-bottom: .25rem; color: var(--text-secondary); line-height: 1.6; position: relative; }
+.md-li::before {
+  content: ""; position: absolute; left: -.95rem; top: .55em;
+  width: 5px; height: 5px; border: 1.4px solid var(--accent-2); border-radius: 1px; transform: rotate(45deg);
+}
+.md-pre {
+  background: #0b1020; color: #5eead4; padding: .65rem .85rem; border-radius: .55rem;
+  font-size: .75rem; overflow-x: auto; margin: .45rem 0; font-family: var(--mono); line-height: 1.5;
+}
+</style>
+</head>
+
+<body>
+<div id="root"></div>
+
+<script type="text/babel" data-presets="react,env">
+
+/* ————————————————————————————————
+   GLOBAL CONFIG + HELPERS
+——————————————————————————————— */
+
+const { useState, useEffect, useRef, useCallback, createContext, useContext } = React;
+
+const PERSONA = "You are a seasoned home design architect and renovation strategist...";
+const INDUSTRIES = ["Garage Doors","Roofing","Window Replacement","Exterior Painting / Siding","Landscaping / Hardscaping","Kitchen Renovation","Bathroom Remodel","Basement Finishing","ADU / Room Addition","Real Estate Lead Gen","General Contracting"];
+
+const _keys = { gemini:"", claude:"", kimi:"", deepseek:"" };
+let _demoMode = false;
+
+/* Load keys */
+function loadKeysFromStorage() {
+  try {
+    _keys.gemini = localStorage.getItem("pi_gemini_key") || "";
+    _keys.claude = localStorage.getItem("pi_claude_key") || "";
+    _keys.kimi = localStorage.getItem("pi_kimi_key") || "";
+    _keys.deepseek = localStorage.getItem("pi_deepseek_key") || "";
+    _demoMode = localStorage.getItem("pi_demo_mode") === "true";
+  } catch {}
+}
+loadKeysFromStorage();
+
+function saveKeysToStorage() {
+  try {
+    localStorage.setItem("pi_gemini_key", _keys.gemini);
+    localStorage.setItem("pi_claude_key", _keys.claude);
+    localStorage.setItem("pi_kimi_key", _keys.kimi);
+    localStorage.setItem("pi_deepseek_key", _keys.deepseek);
+    localStorage.setItem("pi_demo_mode", String(_demoMode));
+  } catch {}
+}
+function clearKeysFromStorage() {
+  ["pi_gemini_key","pi_claude_key","pi_kimi_key","pi_deepseek_key","pi_demo_mode"].forEach(k => localStorage.removeItem(k));
+}
+
+function getKey(provider) { return _keys[provider] || ""; }
+function hasKey(provider) { return !!(_keys[provider] && _keys[provider].trim()); }
+
+/* API POST helper */
+async function apiPost(url, body, headers) {
+  const r = await fetch(url, {
+    method:"POST",
+    headers:{ "Content-Type":"application/json", ...(headers||{}) },
+    body:JSON.stringify(body)
+  });
+  if (!r.ok) throw new Error("API error " + r.status);
+  return r.json();
+}
+
+/* Gemini text */
+async function callGemini(prompt, schema, system) {
+  const body = { contents:[{ role:"user", parts:[{ text:prompt }] }] };
+  if (schema) body.generationConfig = { responseMimeType:"application/json", responseSchema:schema };
+  if (system) body.systemInstruction = { parts:[{ text:system }] };
+
+  const url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(getKey("gemini"));
+  const d = await apiPost(url, body);
+  const txt = d.candidates?.[0]?.content?.parts?.map(p=>p.text).join("") || "";
+  if (!schema) return txt;
+  return JSON.parse(txt);
+}
+
+/* Gemini chat */
+async function callGeminiChat(history, system) {
+  const body = { contents:history, systemInstruction:{ parts:[{ text:system }] } };
+  const url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(getKey("gemini"));
+  const d = await apiPost(url, body);
+  return d.candidates?.[0]?.content?.parts?.map(p=>p.text).join("") || "";
+}
+
+/* Gemini image */
+async function geminiImage(prompt, b64) {
+  const mime = b64.split(";")[0].split(":")[1];
+  const data = b64.split(",")[1];
+  const body = {
+    contents:[{
+      role:"user",
+      parts:[
+        { text:"Photorealistic renovation transformation: " + prompt },
+        { inlineData:{ mimeType:mime, data:data } }
+      ]
+    }],
+    generationConfig:{ responseModalities:["IMAGE","TEXT"] }
+  };
+  const url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key=" + encodeURIComponent(getKey("gemini"));
+  const d = await apiPost(url, body);
+  const parts = d.candidates?.[0]?.content?.parts || [];
+  const img = parts.find(p => p.inlineData)?.inlineData;
+  if (!img) throw new Error("No image returned.");
+  return "data:" + img.mimeType + ";base64," + img.data;
+}
+
+/* TTS */
+async function tts(text) {
+  const body = {
+    contents:[{ parts:[{ text:"Say enthusiastically and professionally: " + text }] }],
+    generationConfig:{
+      responseModalities:["AUDIO"],
+      speechConfig:{ voiceConfig:{ prebuiltVoiceConfig:{ voiceName:"Puck" } } }
+    }
+  };
+  const url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=" + encodeURIComponent(getKey("gemini"));
+  const d = await apiPost(url, body);
+  const ap = d.candidates?.[0]?.content?.parts?.find(p=>p.inlineData);
+  if (!ap) return null;
+  const wav = "data:audio/wav;base64," + ap.inlineData.data;
+  return new Audio(wav);
+}
+
+/* ————————————————————————————————
+   TOAST SYSTEM
+——————————————————————————————— */
+
+const ToastContext = createContext(null);
+let _toastId = 0;
+
+function ToastProvider({ children }) {
+  const [toasts, setToasts] = useState([]);
+
+  const addToast = useCallback((message, type="info", duration=3500) => {
+    const id = ++_toastId;
+    setToasts(prev => [...prev, { id, message, type, removing:false }]);
+    setTimeout(() => {
+      setToasts(prev => prev.map(t => t.id===id ? { ...t, removing:true } : t));
+      setTimeout(() => setToasts(prev => prev.filter(t => t.id!==id)), 280);
+    }, duration);
+  }, []);
+
+  const removeToast = useCallback(id => {
+    setToasts(prev => prev.map(t => t.id===id ? { ...t, removing:true } : t));
+    setTimeout(() => setToasts(prev => prev.filter(t => t.id!==id)), 280);
+  }, []);
+
+  const colors = {
+    success:{ bg:"#f0fdf4", border:"#86efac", text:"#15803d", icon:"✓" },
+    error:{ bg:"#fef2f2", border:"#fecaca", text:"#b91c1c", icon:"✗" },
+    info:{ bg:"#eef2ff", border:"#c7d2fe", text:"#4338ca", icon:"ℹ" },
+    warning:{ bg:"#fffbeb", border:"#fde68a", text:"#92400e", icon:"⚠" }
+  };
+
+  return (
+    <ToastContext.Provider value={addToast

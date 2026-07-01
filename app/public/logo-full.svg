@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="64" viewBox="0 0 240 64" fill="none">
+  <defs>
+    <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#E94560"/>
+    </linearGradient>
+  </defs>
+  <!-- Icon -->
+  <g transform="translate(0, 8)">
+    <path d="M20 2L6 13V30C6 31.8565 7.34315 33.377 9.2 33.85L20 2Z" fill="url(#logoGrad)" opacity="0.9"/>
+    <path d="M20 2L34 13V30C34 31.8565 32.6569 33.377 30.8 33.85L20 2Z" fill="url(#logoGrad)" opacity="0.7"/>
+    <path d="M20 2L6 13H34L20 2Z" fill="url(#logoGrad)"/>
+  </g>
+  <!-- Wordmark -->
+  <text x="44" y="28" font-family="system-ui, -apple-system, sans-serif" font-size="17" font-weight="800" fill="#F1F5F9" letter-spacing="0.04em">VIVELLA</text>
+  <text x="44" y="46" font-family="system-ui, -apple-system, sans-serif" font-size="17" font-weight="800" fill="#F1F5F9" letter-spacing="0.04em">ATLAS</text>
+  <!-- Tagline -->
+  <text x="44" y="58" font-family="system-ui, -apple-system, sans-serif" font-size="7" font-weight="600" fill="#64748B" letter-spacing="0.12em">LIVING PROPERTY INTELLIGENCE</text>
+</svg>
